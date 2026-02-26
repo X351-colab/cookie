@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie 科普微课 - 第2题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f0e6d6;
+        }
+
+        .quiz-card {
+            width: 800px;
+            height: 500px;
+            background: url("bg.jpg") no-repeat center center;
+            background-size: cover;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 100px;
+        }
+
+        .question {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .options {
+            display: inline-block;
+            text-align: left;
+        }
+
+        .option {
+            padding: 12px 20px;
+            font-size: 24px;
+            text-align: left;
+            border: 3px solid #000;
+            cursor: pointer;
+            background: transparent;
+            color: #333;
+            margin-bottom: 20px;
+            white-space: nowrap;
+            min-width: 380px;
+        }
+
+        .option:active {
+            opacity: 0.8;
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 22px;
+            font-weight: bold;
+            min-height: 30px;
+            text-align: center;
+            width: 80%;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            font-size: 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-card">
+        <div class="question">以下哪一项不是 Cookie 的主要用途？</div>
+        
+        <div class="options">
+            <div class="option" onclick="checkAnswer('a')">A. 记住登录状态</div>
+            <div class="option" onclick="checkAnswer('b')">B. 存储大量视频文件</div>
+            <div class="option" onclick="checkAnswer('c')">C. 跟踪用户行为</div>
+        </div>
+        
+        <div class="result" id="result">点击选项查看答案</div>
+
+        <button class="back-btn" onclick="goBack()">返回上一题</button>
+    </div>
+
+    <script>
+        function checkAnswer(option) {
+            const resultEl = document.getElementById('result');
+            if (option === 'b') {
+                resultEl.textContent = '✅ 正确！Cookie 不适合存储大文件。';
+                resultEl.style.color = '#009900';
+            } else {
+                resultEl.textContent = '❌ 错误！Cookie 主要用于存储少量数据。';
+                resultEl.style.color = '#FF0000';
+            }
+        }
+
+        function goBack() {
+            window.location.href = 'new_file.html';
+        }
+    </script>
+</body>
+</html>
